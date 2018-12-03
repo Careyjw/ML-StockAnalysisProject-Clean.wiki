@@ -1,4 +1,5 @@
 # DataProcessingUtils Module  
+>  
 > Created on Nov 27, 2018  
 >  
 > @author: Colton Freitas  
@@ -20,6 +21,7 @@
 
 ## Functions  
 calculatePercentageChange(x, y):
+> Calculates the percentage change between x and y  
 > @type x: float  
 > @type y: float  
 > :NOTE:  
@@ -42,6 +44,7 @@ DataProcessor:
 >   
 > 
 > calculatePercentageChanges(self, column, startDate = None, endDate = None):  
+> > Calculates the Limited Numeric Change (defined below) for all stocks in database  
 > > @param column: Name of database table column to extract data from.  
 > > @param startDate: Starting date of the period to calculate changes with.  
 > > @type startDate: datetime.datetime  
@@ -67,6 +70,7 @@ DataProcessor:
 >   
 > 
 > calculateLimitedNumericChange(self, column, startDate=None, endDate=None):  
+> > Calculates the Limited Numeric Change (defined below) for all stocks in database  
 > > @param column: Name of database table column to extract data from.  
 > > @param startDate: Starting date of the period to calculate changes with.  
 > > @type startDate: datetime.datetime  
@@ -92,6 +96,7 @@ DataProcessor:
 >   
 > 
 > calculateMovementDirections(self, column, startDate=None, endDate=None):  
+> > Calculates the Movement Directions(defined below) for all stocks in database  
 > > @param column: Name of database table column to extract data from.  
 > > @param startDate: Starting date of the period to calculate changes with.  
 > > @type startDate: datetime.datetime  
@@ -121,6 +126,7 @@ DataProcessor:
 >   
 > 
 > getRawData(self, columnList, startDate=None, endDate=None):  
+> > Obtains raw data for all tickers stored in the database  
 > > @param columnList: List of database table columns to extract data from.  
 > > @param startDate: Starting date of the period to calculate changes with.  
 > > @type startDate: datetime.datetime  
@@ -133,6 +139,7 @@ DataProcessor:
 >   
 > 
 > genTrainingExamples(self, trainingDataList, targetDataList, numTrainingDataPerTargetData = 5):  
+> > Takes list of training and target data and generate training examples to be used by machine learning models in this project  
 > >  
 > > :param trainingDataList: List of trainingData to generate training examples from  
 > > :param targetDataList: List of target data to generate training examples from  
@@ -141,12 +148,14 @@ DataProcessor:
 >   
 > 
 > createTrainingDataList(self, data, numTrainingDataPerTargetData = 5):  
+> > Takes a list of data and transforms it into a list usable in genTrainingExamples  
 > > :param data: List of data to transform  
 > > :param numTrainingDataPerTargetData: Number of training data values to be associated with one target value  
 > > :return: List usable by genTrainingExamples  
 >   
 > 
 > createTargetDataList(self, data, numTrainingDataPerTargetData=5):  
+> > Takes a list of data and transforms it into a list usable in genTrainingExamples  
 > > :param data: List of data to transform  
 > > :param numTrainingDataPerTargetData: Number of training data values to be associated with one target value  
 > > :return: List usable by genTrainingExamples  
@@ -155,15 +164,18 @@ DataProcessor:
 
 TrainingExampleStorage:  
 > addData(self, trainList, targetValue):  
+> >  Adds singular training example to the contained data set  
 > >  
 > > :param trainList: List of training values that a model will use to predict the target value  
 > > :param targetValue: Value that is "correct" for the provided list of training values  
 >   
 > 
 > getX(self):  
+> > Returns a list of the training data contained in this object  
 >   
 > 
 > getY(self):  
+> > Returns a list of the target data contained in this object  
 >   
 > 
 
